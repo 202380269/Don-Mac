@@ -1,0 +1,64 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block title %}Contact — Don Macchiatos{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <p class="section__eyebrow">Get in Touch</p>
+        <h1 class="page-header__title">Contact Us</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container contact-layout">
+
+        {# Contact Info #}
+        <div class="contact-info">
+            <div class="contact-info__item">
+                <h3>📍 Where to Find Us</h3>
+                <p>123 Brew Street<br>Quezon City, Metro Manila<br>Philippines</p>
+            </div>
+            <div class="contact-info__item">
+                <h3>🕐 Hours</h3>
+                <p>
+                    Monday – Friday: 7:00 AM – 9:00 PM<br>
+                    Saturday: 8:00 AM – 10:00 PM<br>
+                    Sunday: 9:00 AM – 7:00 PM
+                </p>
+            </div>
+            <div class="contact-info__item">
+                <h3>📞 Reach Us</h3>
+                <p>
+                    Phone: 09XX XXX XXXX<br>
+                    Email: hello@donmacchiatos.com
+                </p>
+            </div>
+        </div>
+
+        {# Message Form #}
+        <div class="contact-form-wrap">
+            <h2>Send a Message</h2>
+            <form action="" method="post" class="contact-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" placeholder="Juan Dela Cruz" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="juan@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5"
+                        placeholder="What's on your mind?" required></textarea>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full">Send Message</button>
+            </form>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

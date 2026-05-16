@@ -1,0 +1,105 @@
+{% extends "shop/base.html" %}
+{# ↑ "I am a child of base.html — I inherit everything in it" #}
+
+{% load static %}
+
+{% block title %}Don Macchiatos — Crafted with Intention{% endblock %}
+
+{% block content %}
+
+{# ═══════════════════════════════════════ #}
+{# HERO SECTION                           #}
+{# ═══════════════════════════════════════ #}
+<section class="hero">
+    <div class="hero__bg-pattern"></div>
+    <div class="container hero__content">
+        <p class="hero__eyebrow">Welcome to</p>
+        <h1 class="hero__title">Don<br><em>Macchiatos</em></h1>
+        <p class="hero__tagline">Crafted with intention.</p>
+        <p class="hero__sub">Every cup tells a story. From our kitchen to your hands — bold flavors, quiet moments.</p>
+        <div class="hero__actions">
+            <a href="{% url 'menu' %}" class="btn btn--primary">Explore the Menu</a>
+            <a href="{% url 'contact' %}" class="btn btn--ghost">Find Us</a>
+        </div>
+    </div>
+    <div class="hero__scroll-indicator">
+        <span>scroll</span>
+        <div class="hero__scroll-line"></div>
+    </div>
+</section>
+
+{# ═══════════════════════════════════════ #}
+{# FEATURED DRINKS                        #}
+{# ═══════════════════════════════════════ #}
+<section class="section featured">
+    <div class="container">
+        <div class="section__header">
+            <p class="section__eyebrow">Our Signatures</p>
+            <h2 class="section__title">Featured Drinks</h2>
+        </div>
+
+        <div class="card-grid">
+            {# Loop over the featured_items list from the view's context #}
+            {% for item in featured_items %}
+            <div class="card" data-item-id="{{ item.pk }}">
+                <div class="card__image-wrap">
+                    {% if item.image %}
+                        {# If the item has an image, show it #}
+                        <img src="{{ item.image.url }}" alt="{{ item.name }}" class="card__image">
+                    {% else %}
+                        {# Otherwise show a placeholder #}
+                        <div class="card__image-placeholder">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                <path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/>
+                            </svg>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="card__body">
+                    <p class="card__category">{{ item.category.name|default:"Specialty" }}</p>
+                    {# |default:"Specialty" means: if category is empty, show "Specialty" #}
+                    <h3 class="card__name">{{ item.name }}</h3>
+                    <p class="card__desc">{{ item.description }}</p>
+                    <div class="card__footer">
+                        <span class="card__price">₱{{ item.price }}</span>
+                        <button
+                            class="btn btn--small btn--primary add-to-cart-btn"
+                            data-item-id="{{ item.pk }}"
+                            data-item-name="{{ item.name }}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            {# {% empty %} runs if the list is empty #}
+            <p class="empty-state">No items available right now. Check back soon!</p>
+            {% endfor %}
+        </div>
+
+        <div class="section__footer">
+            <a href="{% url 'menu' %}" class="btn btn--ghost">View Full Menu →</a>
+        </div>
+    </div>
+</section>
+
+{# ═══════════════════════════════════════ #}
+{# ABOUT / AMBIANCE STRIP                 #}
+{# ═══════════════════════════════════════ #}
+<section class="section about-strip">
+    <div class="container about-strip__inner">
+        <div class="about-strip__text">
+            <p class="section__eyebrow">Our Story</p>
+            <h2 class="section__title">A coffee shop built<br>on quiet moments.</h2>
+            <p>Don Macchiatos was born from a love of slow mornings, strong coffee, and spaces where you can just <em>be</em>. Every recipe is crafted with care — no shortcuts, no compromises.</p>
+            <a href="{% url 'contact' %}" class="btn btn--ghost">Visit Us</a>
+        </div>
+        <div class="about-strip__visual">
+            <div class="about-strip__frame">
+                <img src="{% static 'images/barista-placeholder.svg' %}" alt="Barista pouring coffee" class="about-strip__img">
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

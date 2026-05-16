@@ -1,0 +1,96 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block title %}Checkout — Don Macchiatos{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <p class="section__eyebrow">Almost there</p>
+        <h1 class="page-header__title">Checkout</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container checkout-layout">
+
+        {# Order Form #}
+        <div class="checkout-form-wrap">
+            <h2>Your Details</h2>
+
+            {# action="" means submit to the same URL (the checkout view handles POST) #}
+            {# method="post" means send data securely #}
+            <form action="" method="post" class="checkout-form">
+                {% csrf_token %}
+                {# ↑ REQUIRED for all Django forms. Protects against cross-site forgery attacks. #}
+                {# Without this, Django will reject the form submission with a 403 error. #}
+
+                <div class="form-group">
+                    <label for="customer_name">Your Name *</label>
+                    <input type="text" id="customer_name" name="customer_name"
+                        placeholder="e.g. Maria Santos" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact_number">Contact Number *</label>
+                    <input type="tel" id="contact_number" name="contact_number"
+                        placeholder="e.g. 09XX XXX XXXX" required>
+                </div>
+
+                <div class="form-group">
+                    <label>How would you like to receive your order?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="delivery_method" value="pickup" checked>
+                            <span>Pickup</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="delivery_method" value="delivery">
+                            <span>Delivery</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" id="address-group" style="display:none;">
+                    <label for="address">Delivery Address</label>
+                    <textarea id="address" name="address" rows="3"
+                        placeholder="Enter your full delivery address"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn--primary btn--full">
+                    Place Order →
+                </button>
+            </form>
+        </div>
+
+        {# Order Summary #}
+        <div class="checkout-summary">
+            <h2>Your Order</h2>
+            {% for cart_item in cart_items %}
+            <div class="checkout-summary__line">
+                <span>{{ cart_item.item.name }} <em>×{{ cart_item.quantity }}</em></span>
+                <span>₱{{ cart_item.subtotal }}</span>
+            </div>
+            {% endfor %}
+            <div class="checkout-summary__divider"></div>
+            <div class="checkout-summary__total">
+                <strong>Total</strong>
+                <strong>₱{{ total }}</strong>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Show/hide the address field based on delivery method selection
+document.querySelectorAll('input[name="delivery_method"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        const addressGroup = document.getElementById('address-group');
+        addressGroup.style.display = this.value === 'delivery' ? 'block' : 'none';
+    });
+});
+</script>
+{% endblock %}

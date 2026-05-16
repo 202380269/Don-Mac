@@ -1,0 +1,64 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block title %}Menu — Don Macchiatos{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <p class="section__eyebrow">What We Serve</p>
+        <h1 class="page-header__title">Our Menu</h1>
+        <p class="page-header__sub">Eight drinks. All originals. All made with intention.</p>
+    </div>
+</section>
+
+{# Category Filter Tabs #}
+{% if categories %}
+<div class="menu-filters container">
+    <button class="filter-btn filter-btn--active" data-filter="all">All</button>
+    {% for cat in categories %}
+    <button class="filter-btn" data-filter="{{ cat.slug }}">{{ cat.name }}</button>
+    {% endfor %}
+</div>
+{% endif %}
+
+<section class="section">
+    <div class="container">
+        <div class="card-grid card-grid--menu">
+            {% for item in items %}
+            <div class="card card--menu" data-category="{{ item.category.slug|default:'all' }}" data-item-id="{{ item.pk }}">
+                <div class="card__image-wrap">
+                    {% if item.image %}
+                        <img src="{{ item.image.url }}" alt="{{ item.name }}" class="card__image">
+                    {% else %}
+                        <div class="card__image-placeholder">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                <path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/>
+                            </svg>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="card__body">
+                    <p class="card__category">{{ item.category.name|default:"Specialty" }}</p>
+                    <h3 class="card__name">{{ item.name }}</h3>
+                    <p class="card__desc">{{ item.description }}</p>
+                    <div class="card__footer">
+                        <span class="card__price">₱{{ item.price }}</span>
+                        <button
+                            class="btn btn--small btn--primary add-to-cart-btn"
+                            data-item-id="{{ item.pk }}"
+                            data-item-name="{{ item.name }}">
+                            + Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <p>The menu is being updated. Come back soon!</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

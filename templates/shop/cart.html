@@ -1,0 +1,96 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block title %}Your Cart — Don Macchiatos{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <p class="section__eyebrow">Ready to order?</p>
+        <h1 class="page-header__title">Your Cart</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container cart-layout">
+
+        {# Cart Items Column #}
+        <div class="cart-items">
+            {% if cart_items %}
+                {% for cart_item in cart_items %}
+                <div class="cart-item" id="cart-item-{{ cart_item.item.pk }}">
+                    <div class="cart-item__image">
+                        {% if cart_item.item.image %}
+                            <img src="{{ cart_item.item.image.url }}" alt="{{ cart_item.item.name }}">
+                        {% else %}
+                            <div class="cart-item__image-placeholder">☕</div>
+                        {% endif %}
+                    </div>
+                    <div class="cart-item__info">
+                        <h3 class="cart-item__name">{{ cart_item.item.name }}</h3>
+                        <p class="cart-item__price">₱{{ cart_item.item.price }} each</p>
+                    </div>
+                    <div class="cart-item__controls">
+                        <button class="qty-btn qty-btn--minus"
+                            data-item-id="{{ cart_item.item.pk }}"
+                            data-action="decrease">−</button>
+                        <span class="qty-display" id="qty-{{ cart_item.item.pk }}">{{ cart_item.quantity }}</span>
+                        <button class="qty-btn qty-btn--plus"
+                            data-item-id="{{ cart_item.item.pk }}"
+                            data-action="increase">+</button>
+                    </div>
+                    <div class="cart-item__subtotal">
+                        <span id="subtotal-{{ cart_item.item.pk }}">₱{{ cart_item.subtotal }}</span>
+                    </div>
+                    <button class="cart-item__remove"
+                        data-item-id="{{ cart_item.item.pk }}"
+                        aria-label="Remove item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="cart-empty">
+                    <div class="cart-empty__icon">☕</div>
+                    <h2>Your cart is empty</h2>
+                    <p>Looks like you haven't added anything yet.</p>
+                    <a href="{% url 'menu' %}" class="btn btn--primary">Browse the Menu</a>
+                </div>
+            {% endif %}
+        </div>
+
+        {# Order Summary Column #}
+        {% if cart_items %}
+        <div class="cart-summary">
+            <h2 class="cart-summary__title">Order Summary</h2>
+
+            <div class="cart-summary__lines">
+                {% for cart_item in cart_items %}
+                <div class="cart-summary__line">
+                    <span>{{ cart_item.item.name }} × {{ cart_item.quantity }}</span>
+                    <span id="summary-subtotal-{{ cart_item.item.pk }}">₱{{ cart_item.subtotal }}</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="cart-summary__divider"></div>
+
+            <div class="cart-summary__total">
+                <span>Total</span>
+                <span id="cart-total">₱{{ total }}</span>
+            </div>
+
+            <a href="{% url 'checkout' %}" class="btn btn--primary btn--full">
+                Proceed to Checkout →
+            </a>
+            <a href="{% url 'menu' %}" class="btn btn--ghost btn--full" style="margin-top: 0.75rem;">
+                ← Continue Shopping
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

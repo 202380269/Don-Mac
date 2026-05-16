@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {# {% block title %} lets child templates set their own page title #}
+    <title>{% block title %}Don Macchiatos{% endblock %}</title>
+
+    {# Google Fonts - loaded from the internet #}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    {# Our custom CSS file - {% static %} generates the correct URL #}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {# {% block extra_css %} lets child pages add their own styles #}
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    {# ═══════════════════════════════════════ #}
+    {# NAVBAR                                 #}
+    {# ═══════════════════════════════════════ #}
+    <nav class="navbar">
+        <div class="container navbar__inner">
+
+            {# Logo / Brand Name #}
+            <a href="{% url 'home' %}" class="navbar__brand">
+                {# The logo placeholder - replace src with real image later #}
+                <img src="{% static 'images/logo-placeholder.svg' %}" alt="Don Macchiatos Logo" class="navbar__logo">
+                <span class="navbar__name">Don Macchiatos</span>
+            </a>
+
+            {# Navigation Links #}
+            <ul class="navbar__links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'menu' %}">Menu</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+            </ul>
+
+            {# Cart Icon with live count badge #}
+            <a href="{% url 'cart' %}" class="navbar__cart">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 01-8 0"/>
+                </svg>
+                {# cart_count is passed from every view in the context dict #}
+                <span class="cart-badge" id="cart-badge">{{ cart_count }}</span>
+            </a>
+
+            {# Hamburger button for mobile #}
+            <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    {# ═══════════════════════════════════════ #}
+    {# FLASH MESSAGES                         #}
+    {# ═══════════════════════════════════════ #}
+    {# Django's messages framework lets views send one-time notifications #}
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="message message--{{ message.tags }}">
+            {{ message }}
+            <button class="message__close" onclick="this.parentElement.remove()">×</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {# ═══════════════════════════════════════ #}
+    {# MAIN CONTENT                           #}
+    {# This is where child template content   #}
+    {# gets inserted                          #}
+    {# ═══════════════════════════════════════ #}
+    <main>
+        {% block content %}
+        {# Child templates fill this block #}
+        {% endblock %}
+    </main>
+
+    {# ═══════════════════════════════════════ #}
+    {# FOOTER                                 #}
+    {# ═══════════════════════════════════════ #}
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div class="footer__brand">
+                <p class="footer__name">Don Macchiatos</p>
+                <p class="footer__tagline">Crafted with intention.</p>
+            </div>
+            <div class="footer__links">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'menu' %}">Menu</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </div>
+            <div class="footer__copy">
+                <p>© 2025 Don Macchiatos. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    {# Our main JavaScript file #}
+    <script src="{% static 'js/main.js' %}"></script>
+
+    {# {% block extra_js %} lets child pages add their own scripts #}
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>
